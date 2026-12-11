@@ -1,0 +1,498 @@
+<!--
+  - @Project: Grand Luxury Tree - Christmas Edition (Touch & Gesture & Stats)
+  - @Author: wp/electronicminer
+  - @Date: 2025-12-08
+  - @Description: 3D Christmas tree with AI Gestures + Touch + Traffic Analytics.
+  - @Style: Luxury Dashboard UI (Hidden by default, toggle with 'S')
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>merrychristmasforpp</title>
+    
+    <!-- 引入 FontAwesome 图标库 (让图标更美观) -->
+    
+
+    <!-- 引入不蒜子脚本 -->
+    
+
+    <style>
+        /* 修改背景为深色渐变 */
+        body { 
+            margin: 0; 
+            overflow: hidden; 
+            background: radial-gradient(circle at center, #0f2027 0%, #203a43 50%, #2c5364 100%); 
+            background-color: #0b190e; 
+            font-family: 'Times New Roman', serif; 
+            touch-action: none; 
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        #canvas-container { width: 100vw; height: 100vh; position: absolute; top: 0; left: 0; z-index: 1; cursor: grab; }
+        #canvas-container:active { cursor: grabbing; }
+
+        /* UI Overlay */
+        #ui-layer {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 10; pointer-events: none;
+            display: flex; flex-direction: column; 
+            align-items: center;
+            padding: max(20px, env(safe-area-inset-top)) 16px 0;
+            box-sizing: border-box;
+            transition: opacity 0.5s ease;
+        }
+        
+        .ui-hidden { opacity: 0 !important; pointer-events: none !important; }
+
+        /* Loading */
+        #loader {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #0b190e; z-index: 100;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.8s ease-out;
+        }
+        .loader-text {
+            color: #d4af37; font-size: 14px; letter-spacing: 4px; margin-top: 20px;
+            text-transform: uppercase; font-weight: 100;
+        }
+        .spinner {
+            width: 40px; height: 40px; border: 1px solid rgba(212, 175, 55, 0.2); 
+            border-top: 1px solid #d4af37; border-radius: 50%; 
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Typography */
+        h1 { 
+            color: #fceea7; font-size: 8vw; 
+            margin: 0; font-weight: 400; 
+            letter-spacing: 6px; 
+            text-shadow: 0 0 50px rgba(252, 238, 167, 0.6); 
+            background: linear-gradient(to bottom, #fff, #eebb66);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            font-family: 'Cinzel', 'Times New Roman', serif;
+            opacity: 0.9; transition: opacity 0.5s ease;
+            text-align: center; pointer-events: none;
+        }
+        #friendGreeting {
+            max-width: min(100%, 840px);
+            font-size: clamp(24px, 5.5vw, 53px);
+            line-height: 1.12;
+            letter-spacing: .045em;
+            text-align: center;
+            overflow-wrap: anywhere;
+            text-wrap: balance;
+        }
+
+        /* Controls */
+        .controls-wrapper {
+            position: fixed;
+            top: 45%;
+            right: max(20px, calc(env(safe-area-inset-right) + 10px));
+            transform: translateY(-50%);
+            width: 128px;
+            pointer-events: auto;
+            z-index: 20;
+            transition: opacity .45s ease;
+        }
+        .btn-group { display: grid; gap: 10px; }
+        .control-btn {
+            appearance: none;
+            margin: 0;
+            border: 1px solid rgba(239, 207, 140, .77);
+            border-radius: 13px;
+            min-height: 44px;
+            padding: 9px 10px;
+            color: #f9e9c3;
+            background: linear-gradient(155deg, rgba(80, 135, 192, .49), rgba(9, 41, 78, .65));
+            box-shadow: inset 0 1px 0 rgba(255, 233, 181, .20), 0 4px 20px rgba(0, 13, 31, .27);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            font: 500 13px/1.25 system-ui, sans-serif;
+            letter-spacing: .035em;
+            text-align: center;
+            cursor: pointer;
+            transition: background .22s ease, border-color .22s ease, box-shadow .22s ease;
+        }
+        .control-btn:focus-visible {
+            outline: 2px solid #f8ddb0;
+            outline-offset: 3px;
+        }
+        .control-btn:hover, .control-btn.active {
+            border-color: #ffe3ab;
+            background: linear-gradient(155deg, rgba(92, 153, 215, .72), rgba(17, 54, 99, .78));
+            box-shadow: inset 0 1px 0 rgba(255, 239, 205, .38), 0 0 15px rgba(222, 185, 111, .22);
+        }
+        .control-btn:disabled { opacity: .65; cursor: wait; }
+        .control-compact { display: none; }
+        @media (max-width: 700px) {
+            .controls-wrapper {
+                top: 42%;
+                right: max(8px, env(safe-area-inset-right));
+                width: 48px;
+            }
+            .btn-group { gap: 8px; }
+            .control-btn { border-radius: 11px; padding: 5px 3px; font-size: 11px; }
+            .control-wide { display: none; }
+            .control-compact { display: inline; }
+        }
+
+        input[type="file"] { display: none; }
+
+        /* Webcam feedback */
+        #webcam-wrapper {
+            position: absolute; bottom: 100px; left: 20px;         
+            width: 120px; height: 90px;
+            border: 1px solid rgba(212, 175, 55, 0.5); 
+            box-shadow: 0 0 20px rgba(0,0,0,0.9);
+            border-radius: 4px; overflow: hidden; 
+            opacity: 0; pointer-events: none;
+            z-index: 50; background: #000;
+            transition: opacity 0.5s ease; 
+        }
+        #webcam { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+
+        #debug-info {
+            position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right));
+            max-width: min(40vw, 200px); color: #ebdfc6; font: 11px/1.35 system-ui, sans-serif;
+            pointer-events: none; z-index: 51; text-align: right;
+            text-shadow: 0 1px 6px #020810;
+        }
+        
+        #msg-box {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            border: 1px solid #d4af37;
+            padding: 20px; color: #d4af37;
+            z-index: 200; text-align: center;
+            display: none; border-radius: 8px; min-width: 200px;
+        }
+/* <!--
+  - @Project: Grand Luxury Tree - Christmas Edition (Touch & Gesture & Stats)
+  - @Author: wp/electronicminer
+  - @Date: 2025-12-08
+  - @Description: 3D Christmas tree with AI Gestures + Touch + Traffic Analytics.
+  - @Style: Luxury Dashboard UI (Hidden by default, toggle with 'S')
+--> */
+        /* -------------------------------------------
+           【全新升级】Luxury Stats Dashboard 样式
+           ------------------------------------------- */
+        #footer-stats {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            z-index: 40;
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            /* 整体磨砂玻璃面板效果 */
+            background: rgba(8, 15, 25, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            width: 200px; /* 固定宽度，确保整齐 */
+            transition: all 0.3s ease;
+            
+            /* 【修改】确保动画过渡自然 */
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 专门优化地图容器 */
+        .map-container {
+            width: 100%;
+            height: 100px; /* 控制高度 */
+            overflow: hidden;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            background: #000; /* 地图加载前的背景 */
+        }
+
+        .map-container script, 
+        .map-container iframe,
+        .map-container img {
+            filter: opacity(0.9) contrast(1.1); 
+            transition: filter 0.3s;
+        }
+        .map-container:hover script,
+        .map-container:hover iframe {
+            filter: opacity(1) contrast(1);
+        }
+
+        .stats-title {
+            font-family: 'Cinzel', serif;
+            color: rgba(212, 175, 55, 0.9);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 5px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            padding-bottom: 5px;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .stats-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .stats-value {
+            font-family: 'Cinzel', serif; /* 使用高级衬线体 */
+            color: #fff;
+            font-weight: bold;
+            font-size: 14px;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+        }
+    </style>
+    
+    <style>
+        
+    </style>
+
+    
+</head>
+<body class="morven-opening">
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <div class="loader-text">Loading Memories</div>
+    </div>
+    
+    <div id="msg-box"></div>
+
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        <h1 id="friendGreeting"></h1>
+        
+        <div class="controls-wrapper">
+            <div class="btn-group">
+                <button class="control-btn" id="photo-btn" type="button" aria-label="添加本地照片"><span class="control-wide">添加本地照片</span><span class="control-compact" aria-hidden="true">照片</span></button>
+                <input id="localPhotos" type="file" multiple accept="image/*" hidden>
+                <button class="control-btn" id="cam-btn" type="button" aria-label="开启手势"><span class="control-wide">开启手势</span><span class="control-compact" aria-hidden="true">手势</span></button>
+            </div>
+        </div>
+
+        <!-- 触屏模式切换按钮 -->
+
+        <!-- 【美化版统计仪表盘】 -->
+        <!-- 【修改】添加了 class="ui-hidden" 默认隐藏 -->
+        <div id="footer-stats" class="ui-hidden">
+            <div class="stats-title">WORLDWIDE VISITORS</div>
+            
+            <div class="map-container">
+                
+            </div>
+<!--
+  - @Project: Grand Luxury Tree - Christmas Edition (Touch & Gesture & Stats)
+  - @Author: wp/electronicminer
+  - @Date: 2025-12-08
+  - @Description: 3D Christmas tree with AI Gestures + Touch + Traffic Analytics.
+  - @Style: Luxury Dashboard UI (Hidden by default, toggle with 'S')
+--> 
+            <div class="stats-row">
+                <div class="stats-item" title="Total Page Views">
+                    <i class="fas fa-eye" style="color: #64ffda;"></i>
+                    <span id="busuanzi_container_site_pv" style="display:none">
+                        <span id="busuanzi_value_site_pv" class="stats-value">...</span>
+                    </span>
+                </div>
+                
+                <div class="stats-item" title="Total Visitors">
+                    <i class="fas fa-user" style="color: #d4af37;"></i>
+                    <span id="busuanzi_container_site_uv" style="display:none">
+                        <span id="busuanzi_value_site_uv" class="stats-value">...</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="webcam-wrapper">
+        <video id="webcam" autoplay playsinline webkit-playsinline></video>
+    </div>
+    <div id="debug-info" role="status"></div>
+
+    
+
+<style>
+body.postcard-mode { touch-action: auto; user-select: auto; -webkit-user-select: auto; }
+#friendName { touch-action: manipulation; user-select: text; -webkit-user-select: text; }
+#gestureStatus { min-height: 1.4em; }
+#postcard form { position: relative; }
+#postcard h2 { overflow-wrap: anywhere; max-width: min(85%, 48rem); }
+#postcardSender { display: block; color: #ffe0a2; margin-top: .45em; font: italic .55em Georgia, serif; }
+#postcardSender[hidden] { display: none; }
+body.postcard-mode #loader,body.postcard-mode #ui-layer,body.postcard-mode #canvas-container,body.postcard-mode #stats-panel{display:none}
+#postcard{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at 50% 58%,#283b1c,#101d10 72%,#060b07);color:#fff4de;text-align:center;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;overflow:hidden;padding:clamp(16px,4svh,36px) 12px max(14px,env(safe-area-inset-bottom));box-sizing:border-box}
+#postcard[hidden],#unlockedGallery[hidden]{display:none!important}
+#postcard h2{font:italic clamp(25px,5.2vw,43px) Georgia,serif;margin:0;text-shadow:0 2px 12px #421118}
+#postcard canvas{width:min(100%,570px);height:100%;min-height:0}
+#postcard p{margin:0 0 12px;font:italic clamp(18px,4vw,27px) Georgia,serif;color:#ffe0a2}
+#postcard button,#openAlbum button,#closeGallery{font:14px system-ui;color:#fff4de;background:#283f22;border:1px solid #c6b75e;border-radius:999px;padding:8px 13px;margin:0 3px;min-height:36px}
+#friendForm input{font:16px system-ui;padding:8px 12px;border:1px solid #c6b75e;border-radius:20px;background:#132417;color:#fff4de;width:min(44vw,200px)} #friendForm label{display:block;margin-bottom:8px;font:15px system-ui} #gestureStatus{display:block;font:13px system-ui;color:#ffe0a2;margin-top:6px}
+#closeGallery{position:sticky;top:0;display:block;margin:0 0 10px auto}
+#morven3d{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:20px;color:#ffdf9c;font:italic 20px Georgia,serif;z-index:75;pointer-events:none}
+</style>
+<svg class="christmas-lettering" viewBox="0 0 394 66" role="img" aria-label="Merry Christmas">
+ <g transform="translate(7 4)" fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="round" stroke-linejoin="round">
+  <path transform="translate(0)" d="M1 46 Q9 44 13 31 L23 8 Q26 2 26 12 L25 38 Q25 42 29 36 L43 10 Q48 2 45 14 L40 39 Q38 49 46 44 L50 40"/>
+  <path transform="translate(49)" d="M0 40 Q14 35 13 29 Q11 23 6 29 Q-4 44 5 46 Q10 47 17 40"/>
+  <path transform="translate(65)" d="M0 40 Q4 34 5 28 Q7 23 8 28 L5 43 Q10 30 16 28 Q19 27 18 32 Q18 36 23 34 L25 32"/>
+  <path transform="translate(89)" d="M0 33 Q4 29 5 25 Q7 23 8 28 L5 43 Q10 30 16 28 Q19 27 18 32 Q18 36 23 34 L25 32"/>
+  <path transform="translate(112)" d="M0 34 Q6 27 7 28 Q6 35 4 40 Q3 47 9 44 Q15 41 21 28 Q19 42 14 54 Q9 64 3 59 Q-2 54 7 49 L25 40"/>
+  <path transform="translate(146)" d="M27 19 Q33 2 23 8 Q8 16 5 32 Q0 47 11 47 Q22 47 31 38"/>
+  <path transform="translate(175)" d="M0 40 Q10 33 17 15 Q21 2 16 8 Q10 13 5 41 Q14 28 19 29 Q22 30 17 39 Q14 46 19 45 L26 40"/>
+  <path transform="translate(200)" d="M0 40 Q4 34 5 28 Q7 23 8 28 L5 43 Q10 30 16 28 Q19 27 18 32 Q18 36 23 34 L25 32"/>
+  <path transform="translate(224)" d="M0 34 Q6 28 7 29 L3 41 Q2 47 8 44 L14 39 M9 21 L10 20"/>
+  <path transform="translate(237)" d="M0 39 Q7 35 11 27 Q13 24 12 28 Q8 34 13 38 Q17 43 10 46 Q5 48 4 43 Q6 40 15 43 L22 39"/>
+  <path transform="translate(258)" d="M0 39 Q8 33 14 16 Q9 29 6 39 Q5 47 12 45 L20 40 M3 30 Q12 28 20 27"/>
+  <path transform="translate(277)" d="M0 40 Q5 35 8 28 L5 43 Q15 28 18 29 Q21 30 15 43 Q25 28 28 29 Q31 30 26 40 Q23 48 31 44 L37 40"/>
+  <path transform="translate(313)" d="M0 40 Q6 27 13 28 Q19 28 14 35 Q7 46 3 44 Q0 42 4 35 M17 28 Q9 44 15 45 Q18 45 24 40"/>
+  <path transform="translate(336)" d="M0 40 Q8 36 12 27 Q14 24 13 29 Q9 35 14 39 Q18 43 11 46 Q5 48 5 43 Q7 39 16 43 Q24 46 38 40"/>
+ </g>
+</svg>
+<style>
+.christmas-lettering{position:fixed;z-index:12;pointer-events:none;width:min(82vw,630px);height:auto;left:50%;bottom:max(24px,calc(env(safe-area-inset-bottom) + 14px));transform:translateX(-50%);overflow:visible;color:#effaff;filter:drop-shadow(0 0 4px #b9e8ff) drop-shadow(0 0 13px #64baff);visibility:hidden}
+.christmas-lettering.writing{visibility:visible}
+.christmas-lettering path{stroke-dasharray:var(--length,1000);stroke-dashoffset:var(--length,1000)}
+.christmas-lettering.writing path{animation:write-christmas .38s linear var(--delay) both}
+@keyframes write-christmas{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.christmas-lettering.writing path{animation:none;stroke-dashoffset:0}}
+#morven3d{display:none}
+</style>
+<script>
+document.querySelector('#photo-btn').addEventListener('click',()=>{
+  document.querySelector('#localPhotos').click();
+});
+const lettering=document.querySelector('.christmas-lettering');
+lettering.querySelectorAll('path').forEach((stroke,index)=>{
+  stroke.style.setProperty('--length',Math.ceil(stroke.getTotalLength())+1);
+  stroke.style.setProperty('--delay',index*.175+'s');
+});
+window.addEventListener('morven-lettering',()=>{
+  lettering.classList.add('writing');
+},{once:true});
+</script>
+<style>
+body {background:#050d1a}
+.christmas-lettering.writing{color:#fff2d2}
+#loader {background:#050d1a;transition-duration:.24s}
+#friendGreeting {background:linear-gradient(#fff,#b6d8fc);background-clip:text;-webkit-background-clip:text;text-shadow:0 0 36px #8abaff55}
+#morven3d {color:#c2d9ef;transition:opacity .8s}
+body.morven-opening #ui-layer,body.morven-opening #morven3d,body.morven-opening #debug-info {opacity:0;visibility:hidden}
+body.morven-opening #canvas-container {pointer-events:none}
+</style>
+<script>
+window.addEventListener('tree-3d-failed', () => {
+  const label=document.querySelector('#loader .loader-text');
+  if(label)label.textContent='无法启动 3D 场景，请检查浏览器的 WebGL 支持。';
+});
+</script>
+<script type="module" src="./tree-scene-gesture.js"></script>
+<style>
+#musicToggle {
+ position: fixed; z-index: 81; top: max(12px, env(safe-area-inset-top));
+ right: max(12px, env(safe-area-inset-right)); width: 44px; height: 44px;
+ display: grid; place-items: center; padding: 0; border-radius: 50%;
+ border: 1px solid #c6b75e; background: #182918; color: #fff0bf;
+ font: 23px/1 system-ui; cursor: pointer;
+}
+body:not(.postcard-mode) #musicToggle {
+ top: auto;
+ bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px));
+}
+#musicToggle[aria-pressed="true"] span { animation: music-spin 3s linear infinite; }
+@keyframes music-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+ #musicToggle[aria-pressed="true"] span { animation: none; }
+}
+</style>
+<audio id="holidayMusic" src="https://cdn.jsdelivr.net/gh/ray228060-sudo/morven-christmas-shared@main/holiday-music.mp3" preload="metadata" loop playsinline></audio>
+<button id="musicToggle" type="button" aria-label="播放音乐" aria-pressed="false"><span aria-hidden="true">♫</span></button>
+<script>
+(() => {
+ const song = document.querySelector('#holidayMusic');
+ const toggle = document.querySelector('#musicToggle');
+ const startTime = 38;
+ const volume = 0.32;
+ const fadeSeconds = 3;
+ let context, gain, hasPlayed = false, manuallyPaused = false;
+
+ song.currentTime = startTime;
+ song.volume = volume;
+
+ function prepareAudio() {
+  if (context) return;
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  if (!AudioEngine) return;
+  context = new AudioEngine();
+  gain = context.createGain();
+  gain.gain.value = 0;
+  context.createMediaElementSource(song).connect(gain).connect(context.destination);
+  song.volume = 1;
+ }
+
+ function playMusic() {
+  try {
+   prepareAudio();
+   if (context?.state === 'suspended') void context.resume().catch(() => {});
+  } catch (error) {
+   console.warn('Music fade unavailable', error);
+  }
+  void song.play().catch(() => {});
+ }
+
+ function setPlaying(playing) {
+  toggle.setAttribute('aria-pressed', String(playing));
+  toggle.setAttribute('aria-label', playing ? '暂停音乐' : '播放音乐');
+ }
+
+ song.addEventListener('playing', () => {
+  if (song.seeking) return;
+  if (gain && !hasPlayed) {
+   const now = context.currentTime;
+   gain.gain.setValueAtTime(0, now);
+   gain.gain.linearRampToValueAtTime(volume, now + fadeSeconds);
+  }
+  hasPlayed = true;
+  setPlaying(true);
+ });
+ song.addEventListener('pause', () => setPlaying(false));
+ song.addEventListener('waiting', () => setPlaying(false));
+ song.addEventListener('error', () => setPlaying(false));
+
+ toggle.addEventListener('click', () => {
+  manuallyPaused = !song.paused;
+  if (manuallyPaused) song.pause();
+  else playMusic();
+ });
+
+ function playOnFirstInteraction(event) {
+  if (!event.isTrusted || toggle.contains(event.target)) return;
+  if (event.type === 'keydown' && (event.key === 'Tab' || event.isComposing)) return;
+  if (!hasPlayed && !manuallyPaused) playMusic();
+ }
+ document.addEventListener('pointerup', playOnFirstInteraction, true);
+ document.addEventListener('click', playOnFirstInteraction, true);
+ document.addEventListener('keydown', playOnFirstInteraction, true);
+ playMusic();
+})();
+</script>
+</body></html>
