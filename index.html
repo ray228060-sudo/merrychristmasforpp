@@ -11,6 +11,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>雪夜里的圣诞树</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+    <meta name="theme-color" content="#081426">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta property="og:title" content="雪夜里的圣诞树">
     <meta property="og:description" content="打开信封，去看雪夜里亮起的圣诞树。">
     <meta property="og:image" content="https://ray228060-sudo.github.io/merrychristmasforpp/letter-altay.jpg">
@@ -382,7 +387,12 @@
       <span class="letter-flap"></span>
       <span class="letter-seal"></span>
     </div>
+
     <button id="open-letter" type="button">打开信封</button>
+    <div class="offline-panel">
+      <p id="offline-state" role="status" hidden></p>
+      <button id="offline-retry" type="button" hidden>重试保存</button>
+    </div>
   </div>
   <div class="letter-pages" aria-live="polite" aria-atomic="true">
     <p class="letter-paragraph letter-greeting" data-at="400" aria-hidden="true" style="--letter-line-em:6.000"><span class="letter-screen-reader">你好呀，我是阿瑞，圣诞节快乐！</span><span class="letter-handwriting" aria-hidden="true"><span class="letter-line"><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-20320"/></svg><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-22909"/></svg><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-21568"/></svg><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-65292"/></svg></span><span class="letter-line"><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-25105"/></svg><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-26159"/></svg><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-38463"/></svg><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-29790"/></svg><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-65292"/></svg></span><span class="letter-line"><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-22307"/></svg><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-35806"/></svg><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-33410"/></svg><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-24555"/></svg><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-20048"/></svg><svg class="letter-glyph" viewBox="0 -82 100 104" style="width:1.0000em" focusable="false"><use href="#letter-glyph-65281"/></svg></span></span></p>
@@ -454,6 +464,17 @@ body.letter-stage #loader{visibility:hidden}
  box-shadow:inset 0 1px 0 #f6d7a233,0 7px 20px #02091066;cursor:pointer;
 }
 #open-letter:hover,#open-letter:focus-visible{outline:1px solid #ffe6b4;outline-offset:4px;background:#233952}
+.offline-panel{
+ position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 22px);
+ min-height:36px;text-align:center;color:#f6e7cc;font:12px/1.4 system-ui,sans-serif;
+ text-shadow:0 1px 5px #091324;
+}
+.offline-panel p{margin:0}
+#offline-retry{
+ margin-top:5px;padding:5px 11px;border:1px solid #dcc39490;border-radius:999px;
+ background:#152d49e6;color:#fff0d3;font:inherit;cursor:pointer;
+}
+.offline-panel [hidden]{display:none}
 .letter-pages{position:absolute;inset:0 0 8vh;pointer-events:none}
 .letter-paragraph{
  position:absolute;inset:0;display:grid;align-content:center;
@@ -782,6 +803,7 @@ window.addEventListener('tree-3d-failed', () => {
 body.morven-mobile-tree #loader,body.morven-mobile-tree #ui-layer,body.morven-mobile-tree #canvas-container,
 body.morven-mobile-tree #webcam-wrapper,body.morven-mobile-tree #debug-info{display:none}
 </style>
+<script defer src="./offline-setup.js"></script>
 <script src="./tree-fallback.js"></script>
 <script type="module" src="./tree-scene-gesture.js" onerror="window.dispatchEvent(new Event('tree-3d-failed'))"></script>
 <style>
