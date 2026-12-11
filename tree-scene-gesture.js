@@ -3786,7 +3786,7 @@ void main() {
 						lerpBloomFactor(bloomFactors[2]) * vec4(bloomTintColors[2], 1.0) * texture2D(blurTexture3, vUv) +
 						lerpBloomFactor(bloomFactors[3]) * vec4(bloomTintColors[3], 1.0) * texture2D(blurTexture4, vUv) +
 						lerpBloomFactor(bloomFactors[4]) * vec4(bloomTintColors[4], 1.0) * texture2D(blurTexture5, vUv) );
-				}`})}};Xi.BlurDirectionX=new j(1,0);Xi.BlurDirectionY=new j(0,1);var ta=class extends Ni{constructor(t=null){super();let e=new He;e.deleteAttribute("uv");let n=new Te({side:Ee}),s=new Te,r=5;t!==null&&t._useLegacyLights===!1&&(r=900);let a=new Hi(16777215,r,28,2);a.position.set(.418,16.199,.3),this.add(a);let o=new Dt(e,n);o.position.set(-.757,13.219,.717),o.scale.set(31.713,28.305,28.591),this.add(o);let l=new Dt(e,s);l.position.set(-10.906,2.009,1.846),l.rotation.set(0,-.195,0),l.scale.set(2.328,7.905,4.651),this.add(l);let c=new Dt(e,s);c.position.set(-5.607,-.754,-.758),c.rotation.set(0,.994,0),c.scale.set(1.97,1.534,3.955),this.add(c);let h=new Dt(e,s);h.position.set(6.167,.857,7.803),h.rotation.set(0,.561,0),h.scale.set(3.927,6.285,3.687),this.add(h);let u=new Dt(e,s);u.position.set(-2.017,.018,6.124),u.rotation.set(0,.333,0),u.scale.set(2.002,4.566,2.064),this.add(u);let d=new Dt(e,s);d.position.set(2.291,-.756,-2.621),d.rotation.set(0,-.286,0),d.scale.set(1.546,1.552,1.496),this.add(d);let p=new Dt(e,s);p.position.set(-2.193,-.369,-5.547),p.rotation.set(0,.516,0),p.scale.set(3.875,3.487,2.986),this.add(p);let g=new Dt(e,qi(50));g.position.set(-16.116,14.37,8.208),g.scale.set(.1,2.428,2.739),this.add(g);let x=new Dt(e,qi(50));x.position.set(-16.109,18.021,-8.207),x.scale.set(.1,2.425,2.751),this.add(x);let m=new Dt(e,qi(17));m.position.set(14.904,12.198,-1.832),m.scale.set(.15,4.265,6.331),this.add(m);let f=new Dt(e,qi(43));f.position.set(-.462,8.89,14.52),f.scale.set(4.38,5.441,.088),this.add(f);let v=new Dt(e,qi(20));v.position.set(3.235,11.486,-12.541),v.scale.set(2.5,2,.1),this.add(v);let _=new Dt(e,qi(100));_.position.set(0,20,0),_.scale.set(1,.1,1),this.add(_)}dispose(){let t=new Set;this.traverse(e=>{e.isMesh&&(t.add(e.geometry),t.add(e.material))});for(let e of t)e.dispose()}};function qi(i){let t=new De;return t.color.setScalar(i),t}var we={colors:{bg:727310,fog:727310,champagneGold:16768394,deepGreen:2315570,accentRed:13117246},particles:{count:matchMedia("(max-width: 700px)").matches?100:170,dustCount:matchMedia("(max-width: 700px)").matches?33:55,snowCount:matchMedia("(max-width: 700px)").matches?350:1e3,treeHeight:24,treeRadius:8},camera:{z:50},preload:{autoScanLocal:!0,scanCount:200,images:[]}},_t={mode:"TREE",focusIndex:-1,focusTarget:null,hand:{detected:!1,x:0,y:0},rotation:{x:0,y:0},touch:{active:!1,startX:0,startY:0,lastX:0,lastY:0}},en,ti,vn,Ls,ye,sa=new Vi,nn=[],Qo=new Be,Yi,yn,Zi,mh=new Wr,qo=new j,Ps=document.getElementById("debug-info"),Un=document.getElementById("cam-btn"),gh=!1;window.setMode=i=>{if(i==="FOCUS_RANDOM"){_t.mode="FOCUS";let t=nn.filter(e=>e.type==="PHOTO");t.length&&(_t.focusTarget=t[Math.floor(Math.random()*t.length)].mesh)}else _t.mode=i,i==="TREE"&&(_t.focusTarget=null)};async function g0(){x0();await prepareAltayBackdrop(en);v0(),y0(),I0(),w0(),buildChristmasDressing(),A0(),R0(),C0(),addSilverCharms(),addGoldOrnaments(),addRedOrnaments(),arrangeMorvenOrnaments(),addBluePlush(),U0(),balanceMorvenScatter(),b0(),M0(),F0(),_0();const opening=createMorvenOpening(en,ti,ye,_t,we.camera.z);await opening.prepare();morvenFrame=opening.draw;let i=document.getElementById("loader");i.style.opacity=0,setTimeout(()=>i.remove(),800),Mh()}function _0(){let i=document.getElementById("canvas-container");i.addEventListener("pointerdown",e=>{_t.touch.active=!0,_t.touch.startX=e.clientX,_t.touch.startY=e.clientY,_t.touch.lastX=e.clientX,_t.touch.lastY=e.clientY}),window.addEventListener("pointermove",e=>{if(!_t.touch.active)return;let n=e.clientX-_t.touch.lastX,s=e.clientY-_t.touch.lastY;_t.rotation.y+=n*.005,_t.rotation.x+=s*.002,_t.rotation.x=Math.max(-.5,Math.min(.5,_t.rotation.x)),_t.touch.lastX=e.clientX,_t.touch.lastY=e.clientY}),window.addEventListener("pointerup",e=>{_t.touch.active=!1}),i.addEventListener("click",e=>{if(Math.hypot(e.clientX-_t.touch.startX,e.clientY-_t.touch.startY)>10)return;qo.x=e.clientX/window.innerWidth*2-1,qo.y=-(e.clientY/window.innerHeight)*2+1,mh.setFromCamera(qo,ti);let s=mh.intersectObjects(ye.children,!0),r=null;for(let a of s){let o=a.object;for(;o.parent&&o.parent!==ye&&o.parent!==Qo;)o=o.parent;let l=nn.find(c=>c.mesh===o&&c.type==="PHOTO");if(l){r=l;break}}r?(_t.mode="FOCUS",_t.focusTarget=r.mesh):_t.mode==="FOCUS"&&(_t.mode="TREE",_t.focusTarget=null)});let t=0;i.addEventListener("touchend",e=>{let n=new Date().getTime(),s=n-t;s<300&&s>0&&(_t.mode=_t.mode==="SCATTER"?"TREE":"SCATTER",e.preventDefault()),t=n})}function x0(){let i=document.getElementById("canvas-container");en=new Ni,en.background=new Et(0x050d1a),en.fog=new wr(0x050d1a,.012),ti=new xe(42,window.innerWidth/window.innerHeight,.1,1e3),ti.position.set(0,2,we.camera.z),vn=new fs({antialias:!0,alpha:!0,powerPreference:"high-performance"}),vn.setSize(window.innerWidth,window.innerHeight),vn.setPixelRatio(Math.min(window.devicePixelRatio,matchMedia("(max-width: 700px)").matches?1.25:2)),vn.toneMapping=Oo,vn.toneMappingExposure=2.2,i.appendChild(vn.domElement),ye=new Be,en.add(ye)}function v0(){let i=new Di(vn);en.environment=i.fromScene(new ta,.04).texture}function y0(){let i=new Gr(16777215,.6);en.add(i);let t=new Hi(16755200,2,20);t.position.set(0,5,0),ye.add(t);let e=new As(16764006,1200);e.position.set(30,40,40),e.angle=.5,e.penumbra=.5,en.add(e);let n=new As(6719743,800);n.position.set(-30,20,-30),en.add(n);let s=new kr(16772795,.8);s.position.set(0,0,50),en.add(s)}function M0(){let i=new jr(en,ti),t=new Xi(new j(window.innerWidth,window.innerHeight),1.5,.4,.85);t.threshold=.92,t.strength=.51,t.radius=.4,Ls=new Qr(vn),Ls.addPass(i),Ls.addPass(t)}function b0(){let i=new oe,t=[],e=[],n=document.createElement("canvas");n.width=32,n.height=32;let s=n.getContext("2d");s.fillStyle="white",s.beginPath(),s.arc(16,16,16,0,Math.PI*2),s.fill();let r=new Jn(n);for(let o=0;o<we.particles.snowCount;o++)t.push(on.randFloatSpread(100),on.randFloatSpread(60),on.randFloatSpread(60)),e.push(Math.random()*.2+.1,Math.random()*.05);i.setAttribute("position",new Vt(t,3)),i.setAttribute("userData",new Vt(e,2));let a=new Oi({color:16777215,size:.4,map:r,transparent:!0,opacity:.8,blending:qn,depthWrite:!1});Zi=new ms(i,a),en.add(Zi)}function E0(){if(!Zi)return;let i=Zi.geometry.attributes.position.array,t=Zi.geometry.attributes.userData.array;for(let e=0;e<we.particles.snowCount;e++){let n=t[e*2];i[e*3+1]-=n;let s=t[e*2+1];i[e*3]+=Math.sin(sa.elapsedTime*2+e)*s*.1,i[e*3+1]<-30&&(i[e*3+1]=30,i[e*3]=on.randFloatSpread(100),i[e*3+2]=on.randFloatSpread(60))}Zi.geometry.attributes.position.needsUpdate=!0}var ei=class{constructor(t,e,n=!1){this.mesh=t,this.type=e,this.isDust=n,this.posTree=new R,this.posScatter=new R,this.baseScale=t.scale.x;let s=e==="PHOTO"?.3:2;this.spinSpeed=new R((Math.random()-.5)*s,(Math.random()-.5)*s,(Math.random()-.5)*s),this.calculatePositions()}calculatePositions(){if(this.type==="PHOTO"){this.posTree.set(0,0,0);let h=8+Math.random()*12,u=Math.random()*Math.PI*2,d=Math.acos(2*Math.random()-1);this.posScatter.set(h*Math.sin(d)*Math.cos(u),h*Math.sin(d)*Math.sin(u),h*Math.cos(d));return}let t=we.particles.treeHeight,e=Math.pow(Math.random(),.8),n=e*t-t/2,s=Math.max(.5,we.particles.treeRadius*(1-e)),r=e*50*Math.PI+Math.random()*Math.PI,a=s*(.8+Math.random()*.4);this.posTree.set(Math.cos(r)*a,n,Math.sin(r)*a);let o=this.isDust?12+Math.random()*20:8+Math.random()*12,l=Math.random()*Math.PI*2,c=Math.acos(2*Math.random()-1);this.posScatter.set(o*Math.sin(c)*Math.cos(l),o*Math.sin(c)*Math.sin(l),o*Math.cos(c))}update(t,e,n){(this.type==="GIFT"||this.type==="CHARM")&&(this.mesh.visible=!0);let s=e==="SCATTER"?this.posScatter:this.posTree;if(e==="FOCUS")if(this.mesh===n){let o=new R(0,2,35),l=new ne().copy(ye.matrixWorld).invert();s=o.applyMatrix4(l)}else s=this.posScatter;let r=e==="FOCUS"&&this.mesh===n?5:2;this.mesh.position.lerp(s,r*t),e==="SCATTER"?(this.mesh.rotation.x+=this.spinSpeed.x*t,this.mesh.rotation.y+=this.spinSpeed.y*t,this.mesh.rotation.z+=this.spinSpeed.z*t):e==="TREE"&&(this.type==="PHOTO"?(this.mesh.lookAt(0,this.mesh.position.y,0),this.mesh.rotateY(Math.PI)):(this.mesh.rotation.x=on.lerp(this.mesh.rotation.x,0,t),this.mesh.rotation.z=on.lerp(this.mesh.rotation.z,0,t),this.mesh.rotation.y+=.5*t)),e==="FOCUS"&&this.mesh===n&&this.mesh.lookAt(ti.position);let a=this.baseScale;this.isDust?(a=this.baseScale*(.8+.4*Math.sin(sa.elapsedTime*4+this.mesh.id)),e==="TREE"&&(a=0)):e==="SCATTER"&&this.type==="PHOTO"?a=this.baseScale*2.5:e==="FOCUS"&&(this.mesh===n?a=4.5:a=this.baseScale*.8),this.mesh.scale.lerp(new R(a,a,a),4*t)}};function T0(){let i=nn.filter(a=>a.type==="PHOTO"),t=i.length;if(t===0)return;let e=we.particles.treeHeight*.9,n=-e/2,s=e/t,r=3;i.forEach((a,o)=>{let l=n+s*o+s/2,c=(l+e/2)/we.particles.treeHeight,h=Math.max(1,we.particles.treeRadius*(1-c))+3,u=c*Math.PI*2*r+Math.PI/4;a.posTree.set(Math.cos(u)*h,l,Math.sin(u)*h)})}var na,Zo,xh,ia;let snowCaps;
+				}`})}};Xi.BlurDirectionX=new j(1,0);Xi.BlurDirectionY=new j(0,1);var ta=class extends Ni{constructor(t=null){super();let e=new He;e.deleteAttribute("uv");let n=new Te({side:Ee}),s=new Te,r=5;t!==null&&t._useLegacyLights===!1&&(r=900);let a=new Hi(16777215,r,28,2);a.position.set(.418,16.199,.3),this.add(a);let o=new Dt(e,n);o.position.set(-.757,13.219,.717),o.scale.set(31.713,28.305,28.591),this.add(o);let l=new Dt(e,s);l.position.set(-10.906,2.009,1.846),l.rotation.set(0,-.195,0),l.scale.set(2.328,7.905,4.651),this.add(l);let c=new Dt(e,s);c.position.set(-5.607,-.754,-.758),c.rotation.set(0,.994,0),c.scale.set(1.97,1.534,3.955),this.add(c);let h=new Dt(e,s);h.position.set(6.167,.857,7.803),h.rotation.set(0,.561,0),h.scale.set(3.927,6.285,3.687),this.add(h);let u=new Dt(e,s);u.position.set(-2.017,.018,6.124),u.rotation.set(0,.333,0),u.scale.set(2.002,4.566,2.064),this.add(u);let d=new Dt(e,s);d.position.set(2.291,-.756,-2.621),d.rotation.set(0,-.286,0),d.scale.set(1.546,1.552,1.496),this.add(d);let p=new Dt(e,s);p.position.set(-2.193,-.369,-5.547),p.rotation.set(0,.516,0),p.scale.set(3.875,3.487,2.986),this.add(p);let g=new Dt(e,qi(50));g.position.set(-16.116,14.37,8.208),g.scale.set(.1,2.428,2.739),this.add(g);let x=new Dt(e,qi(50));x.position.set(-16.109,18.021,-8.207),x.scale.set(.1,2.425,2.751),this.add(x);let m=new Dt(e,qi(17));m.position.set(14.904,12.198,-1.832),m.scale.set(.15,4.265,6.331),this.add(m);let f=new Dt(e,qi(43));f.position.set(-.462,8.89,14.52),f.scale.set(4.38,5.441,.088),this.add(f);let v=new Dt(e,qi(20));v.position.set(3.235,11.486,-12.541),v.scale.set(2.5,2,.1),this.add(v);let _=new Dt(e,qi(100));_.position.set(0,20,0),_.scale.set(1,.1,1),this.add(_)}dispose(){let t=new Set;this.traverse(e=>{e.isMesh&&(t.add(e.geometry),t.add(e.material))});for(let e of t)e.dispose()}};function qi(i){let t=new De;return t.color.setScalar(i),t}var we={colors:{bg:727310,fog:727310,champagneGold:16768394,deepGreen:2315570,accentRed:13117246},particles:{count:matchMedia("(max-width: 700px)").matches?100:170,dustCount:matchMedia("(max-width: 700px)").matches?33:55,snowCount:matchMedia("(max-width: 700px)").matches?350:1e3,treeHeight:24,treeRadius:8},camera:{z:50},preload:{autoScanLocal:!0,scanCount:200,images:[]}},_t={mode:"TREE",focusIndex:-1,focusTarget:null,hand:{detected:!1,x:0,y:0},rotation:{x:0,y:0},touch:{active:!1,startX:0,startY:0,lastX:0,lastY:0}},en,ti,vn,Ls,ye,sa=new Vi,nn=[],Qo=new Be,Yi,yn,Zi,mh=new Wr,qo=new j,Ps=document.getElementById("debug-info"),Un=document.getElementById("cam-btn"),gh=!1;window.setMode=i=>{if(i==="FOCUS_RANDOM"){_t.mode="FOCUS";let t=nn.filter(e=>e.type==="PHOTO");t.length&&(_t.focusTarget=t[Math.floor(Math.random()*t.length)].mesh)}else _t.mode=i,i==="TREE"&&(_t.focusTarget=null)};async function g0(){x0();await prepareAltayBackdrop(en);v0(),y0(),I0(),w0(),buildChristmasDressing(),A0(),R0(),C0(),addSilverCharms(),addGoldOrnaments(),addRedOrnaments(),arrangeMorvenOrnaments(),addBluePlush(),U0(),balanceMorvenScatter(),b0(),M0(),F0(),_0();const opening=createMorvenOpening(en,ti,ye,_t,we.camera.z);await opening.prepare();window.dispatchEvent(new Event("morven-scene-prepared"));await window.morvenSceneStart;if(window.morvenUsingMobileTree)return;morvenFrame=opening.draw;let i=document.getElementById("loader");i.style.opacity=0,setTimeout(()=>i.remove(),800),Mh()}function _0(){let i=document.getElementById("canvas-container");i.addEventListener("pointerdown",e=>{_t.touch.active=!0,_t.touch.startX=e.clientX,_t.touch.startY=e.clientY,_t.touch.lastX=e.clientX,_t.touch.lastY=e.clientY}),window.addEventListener("pointermove",e=>{if(!_t.touch.active)return;let n=e.clientX-_t.touch.lastX,s=e.clientY-_t.touch.lastY;_t.rotation.y+=n*.005,_t.rotation.x+=s*.002,_t.rotation.x=Math.max(-.5,Math.min(.5,_t.rotation.x)),_t.touch.lastX=e.clientX,_t.touch.lastY=e.clientY}),window.addEventListener("pointerup",e=>{_t.touch.active=!1}),i.addEventListener("click",e=>{if(Math.hypot(e.clientX-_t.touch.startX,e.clientY-_t.touch.startY)>10)return;qo.x=e.clientX/window.innerWidth*2-1,qo.y=-(e.clientY/window.innerHeight)*2+1,mh.setFromCamera(qo,ti);let s=mh.intersectObjects(ye.children,!0),r=null;for(let a of s){let o=a.object;for(;o.parent&&o.parent!==ye&&o.parent!==Qo;)o=o.parent;let l=nn.find(c=>c.mesh===o&&c.type==="PHOTO");if(l){r=l;break}}r?(_t.mode="FOCUS",_t.focusTarget=r.mesh):_t.mode==="FOCUS"&&(_t.mode="TREE",_t.focusTarget=null)});let t=0;i.addEventListener("touchend",e=>{let n=new Date().getTime(),s=n-t;s<300&&s>0&&(_t.mode=_t.mode==="SCATTER"?"TREE":"SCATTER",e.preventDefault()),t=n})}function x0(){let i=document.getElementById("canvas-container");en=new Ni,en.background=new Et(0x050d1a),en.fog=new wr(0x050d1a,.012),ti=new xe(42,window.innerWidth/window.innerHeight,.1,1e3),ti.position.set(0,2,we.camera.z),vn=new fs({antialias:!0,alpha:!0,powerPreference:"high-performance"}),vn.setSize(window.innerWidth,window.innerHeight),vn.setPixelRatio(Math.min(window.devicePixelRatio,matchMedia("(max-width: 700px)").matches?1.25:2)),vn.toneMapping=Oo,vn.toneMappingExposure=2.2,i.appendChild(vn.domElement),vn.domElement.addEventListener("webglcontextlost",()=>window.dispatchEvent(new Event("morven-use-mobile-tree"))),ye=new Be,en.add(ye)}function v0(){let i=new Di(vn);en.environment=i.fromScene(new ta,.04).texture}function y0(){let i=new Gr(16777215,.6);en.add(i);let t=new Hi(16755200,2,20);t.position.set(0,5,0),ye.add(t);let e=new As(16764006,1200);e.position.set(30,40,40),e.angle=.5,e.penumbra=.5,en.add(e);let n=new As(6719743,800);n.position.set(-30,20,-30),en.add(n);let s=new kr(16772795,.8);s.position.set(0,0,50),en.add(s)}function M0(){let i=new jr(en,ti),t=new Xi(new j(window.innerWidth,window.innerHeight),1.5,.4,.85);t.threshold=.92,t.strength=.51,t.radius=.4,Ls=new Qr(vn),Ls.addPass(i),Ls.addPass(t)}function b0(){let i=new oe,t=[],e=[],n=document.createElement("canvas");n.width=32,n.height=32;let s=n.getContext("2d");s.fillStyle="white",s.beginPath(),s.arc(16,16,16,0,Math.PI*2),s.fill();let r=new Jn(n);for(let o=0;o<we.particles.snowCount;o++)t.push(on.randFloatSpread(100),on.randFloatSpread(60),on.randFloatSpread(60)),e.push(Math.random()*.2+.1,Math.random()*.05);i.setAttribute("position",new Vt(t,3)),i.setAttribute("userData",new Vt(e,2));let a=new Oi({color:16777215,size:.4,map:r,transparent:!0,opacity:.8,blending:qn,depthWrite:!1});Zi=new ms(i,a),en.add(Zi)}function E0(){if(!Zi)return;let i=Zi.geometry.attributes.position.array,t=Zi.geometry.attributes.userData.array;for(let e=0;e<we.particles.snowCount;e++){let n=t[e*2];i[e*3+1]-=n;let s=t[e*2+1];i[e*3]+=Math.sin(sa.elapsedTime*2+e)*s*.1,i[e*3+1]<-30&&(i[e*3+1]=30,i[e*3]=on.randFloatSpread(100),i[e*3+2]=on.randFloatSpread(60))}Zi.geometry.attributes.position.needsUpdate=!0}var ei=class{constructor(t,e,n=!1){this.mesh=t,this.type=e,this.isDust=n,this.posTree=new R,this.posScatter=new R,this.baseScale=t.scale.x;let s=e==="PHOTO"?.3:2;this.spinSpeed=new R((Math.random()-.5)*s,(Math.random()-.5)*s,(Math.random()-.5)*s),this.calculatePositions()}calculatePositions(){if(this.type==="PHOTO"){this.posTree.set(0,0,0);let h=8+Math.random()*12,u=Math.random()*Math.PI*2,d=Math.acos(2*Math.random()-1);this.posScatter.set(h*Math.sin(d)*Math.cos(u),h*Math.sin(d)*Math.sin(u),h*Math.cos(d));return}let t=we.particles.treeHeight,e=Math.pow(Math.random(),.8),n=e*t-t/2,s=Math.max(.5,we.particles.treeRadius*(1-e)),r=e*50*Math.PI+Math.random()*Math.PI,a=s*(.8+Math.random()*.4);this.posTree.set(Math.cos(r)*a,n,Math.sin(r)*a);let o=this.isDust?12+Math.random()*20:8+Math.random()*12,l=Math.random()*Math.PI*2,c=Math.acos(2*Math.random()-1);this.posScatter.set(o*Math.sin(c)*Math.cos(l),o*Math.sin(c)*Math.sin(l),o*Math.cos(c))}update(t,e,n){(this.type==="GIFT"||this.type==="CHARM")&&(this.mesh.visible=!0);let s=e==="SCATTER"?this.posScatter:this.posTree;if(e==="FOCUS")if(this.mesh===n){let o=new R(0,2,35),l=new ne().copy(ye.matrixWorld).invert();s=o.applyMatrix4(l)}else s=this.posScatter;let r=e==="FOCUS"&&this.mesh===n?5:2;this.mesh.position.lerp(s,r*t),e==="SCATTER"?(this.mesh.rotation.x+=this.spinSpeed.x*t,this.mesh.rotation.y+=this.spinSpeed.y*t,this.mesh.rotation.z+=this.spinSpeed.z*t):e==="TREE"&&(this.type==="PHOTO"?(this.mesh.lookAt(0,this.mesh.position.y,0),this.mesh.rotateY(Math.PI)):(this.mesh.rotation.x=on.lerp(this.mesh.rotation.x,0,t),this.mesh.rotation.z=on.lerp(this.mesh.rotation.z,0,t),this.mesh.rotation.y+=.5*t)),e==="FOCUS"&&this.mesh===n&&this.mesh.lookAt(ti.position);let a=this.baseScale;this.isDust?(a=this.baseScale*(.8+.4*Math.sin(sa.elapsedTime*4+this.mesh.id)),e==="TREE"&&(a=0)):e==="SCATTER"&&this.type==="PHOTO"?a=this.baseScale*2.5:e==="FOCUS"&&(this.mesh===n?a=4.5:a=this.baseScale*.8),this.mesh.scale.lerp(new R(a,a,a),4*t)}};function T0(){let i=nn.filter(a=>a.type==="PHOTO"),t=i.length;if(t===0)return;let e=we.particles.treeHeight*.9,n=-e/2,s=e/t,r=3;i.forEach((a,o)=>{let l=n+s*o+s/2,c=(l+e/2)/we.particles.treeHeight,h=Math.max(1,we.particles.treeRadius*(1-c))+3,u=c*Math.PI*2*r+Math.PI/4;a.posTree.set(Math.cos(u)*h,l,Math.sin(u)*h)})}var na,Zo,xh,ia;let snowCaps;
 function w0(){
   const mobile=matchMedia('(max-width: 700px)').matches;
   const layers=12, shape=[], scatter=[], hues=[];
@@ -4675,38 +4675,40 @@ function morvenRandom(seed){
     return seed/4294967296;
   };
 }
+function morvenScatterRadius(aspect,baseDistance,compact){
+  const distance=baseDistance*Math.max(1,.58/aspect);
+  const target=Math.tan(Math.PI*42/360)*Math.max(1,aspect)*(compact?.93:.90);
+  const projectedRadius=distance*target/Math.sqrt(1+target*target);
+  return Math.min(distance*.68,Math.max(compact?18.3:21.8,projectedRadius));
+}
 function morvenScatterPoint(index,count,compact,phase){
-  function radicalInverse(value,base){
-    let result=0, place=1/base;
-    while(value>0){
-      result+=(value%base)*place;
-      value=Math.floor(value/base);
-      place/=base;
-    }
-    return result;
-  }
-  const fraction=n=>n-Math.floor(n);
-  const y=((index+.5)/count*2-1)*13.5;
-  const x=fraction(radicalInverse(index+1,2)+phase)*2-1;
-  const z=fraction(radicalInverse(index+1,3)+phase*.57)*2-1;
-  const edge=1-.15*(y/13.5)**2;
-  return [x*(compact?11.4:19.3)*edge,y,z*(compact?7.6:11.9)];
+  const lat=(index+.5)/count*2-1;
+  const azimuth=index*2.3999632297+phase*Math.PI*2;
+  const sample=(index+.5)*.754877666+phase;
+  const fraction=sample-Math.floor(sample);
+  const aspect=innerWidth/Math.max(1,innerHeight);
+  const radius=morvenScatterRadius(aspect,we.camera.z,compact)*Math.cbrt(.018+.982*fraction);
+  const horizontal=radius*Math.sqrt(1-lat*lat);
+  return [Math.cos(azimuth)*horizontal,lat*radius,Math.sin(azimuth)*horizontal];
 }
 
-let morvenCornerLights;
-function makeMorvenCornerLights(){
+function morvenScatterAxes(yaw,pitch){
+  const sin=Math.sin(yaw),cos=Math.cos(yaw);
+  const tilt=Math.sin(pitch);
+  return [[cos,0,sin],[-sin*tilt,Math.cos(pitch),cos*tilt]];
+}
+
+let morvenScatterGlints;
+function makeMorvenScatterGlints(){
   const compact=matchMedia('(max-width: 700px)').matches;
-  const columns=compact?4:6,rows=5,depth=36;
-  const coords=[],hues=[],slots=[];
+  const count=compact?48:74;
+  const coords=[],hues=[];
   const random=morvenRandom(137);
   const palette=[new Et(1.77,1.15,.51),new Et(1.17,1.38,1.60),new Et(1.58,.87,.67)];
-  for(let y=0;y<rows;y++)for(let x=0;x<columns;x++){
-    if((x+y*2)%5===2&&x>0&&x<columns-1)continue;
-    slots.push([(x/(columns-1)*2-1)*.82+(random()-.5)*.11,
-      (y/(rows-1)*2-1)*.74+(random()-.5)*.11]);
-    const color=palette[(x+y*2)%palette.length];
-    const brightness=.43+random()*.57;
-    coords.push(0,0,-depth);
+  for(let i=0;i<count;i++){
+    const color=palette[i%palette.length];
+    const brightness=.38+random()*.60;
+    coords.push(...morvenScatterPoint(i,count,compact,.66));
     hues.push(color.r*brightness,color.g*brightness,color.b*brightness);
   }
   const canvas=document.createElement('canvas');
@@ -4727,16 +4729,7 @@ function makeMorvenCornerLights(){
   const lights=new ms(geometry,material);
   lights.visible=false;
   lights.frustumCulled=false;
-  ti.add(lights);
-  en.add(ti);
-  function resize(){
-    const halfHeight=Math.tan(ti.fov*Math.PI/360)*depth;
-    const halfWidth=halfHeight*innerWidth/Math.max(1,innerHeight);
-    slots.forEach(([x,y],i)=>positions.setXYZ(i,x*halfWidth,y*halfHeight,-depth));
-    positions.needsUpdate=true;
-  }
-  resize();
-  window.addEventListener('resize',resize);
+  ye.add(lights);
   return lights;
 }
 
@@ -4744,7 +4737,40 @@ function balanceMorvenScatter(){
   const compact=matchMedia('(max-width: 700px)').matches;
   const loose=nn.filter(item=>item.type==='GOLD_SPHERE'||item.type==='DUST');
   loose.forEach((item,i)=>item.posScatter.set(...morvenScatterPoint(i,loose.length,compact,.52)));
-  morvenCornerLights=makeMorvenCornerLights();
+  morvenScatterGlints=makeMorvenScatterGlints();
+}
+
+function makeMorvenScatterTrinkets(compact){
+  const count=compact?126:207;
+  const random=morvenRandom(613);
+  const vertices=[],colors=[];
+  const warm=[1.12,.78,.35], silver=[.64,.83,1.04], rose=[1.03,.62,.68];
+  for(let i=0;i<count;i++){
+    const [x,y,z]=morvenScatterPoint(i,count,compact,.57);
+    const size=.13+random()*.25, spin=random()*Math.PI*2;
+    const [right,up]=morvenScatterAxes(random()*Math.PI*2,(random()-.5)*2.1);
+    const palette=i%5===0?rose:i%2===0?warm:silver;
+    const light=.59+random()*.32;
+    const tips=i%3===0?10:i%3===1?4:6;
+    function corner(j){
+      const a=spin+j*Math.PI*2/tips;
+      const radius=size*(tips===10&&j%2?.41:1);
+      const px=Math.cos(a)*radius,py=Math.sin(a)*radius;
+      return [x+right[0]*px+up[0]*py,y+right[1]*px+up[1]*py,z+right[2]*px+up[2]*py];
+    }
+    for(let j=0;j<tips;j++){
+      vertices.push(...corner(j),...corner(j+1));
+      for(let end=0;end<2;end++)colors.push(...palette.map(channel=>channel*light));
+    }
+  }
+  const geometry=new oe();
+  geometry.setAttribute('position',new Vt(vertices,3));
+  geometry.setAttribute('color',new Vt(colors,3));
+  const material=new ps({vertexColors:true,transparent:true,opacity:0,toneMapped:false,depthWrite:false});
+  const mesh=new Ar(geometry,material);
+  mesh.visible=false;
+  ye.add(mesh);
+  return mesh;
 }
 
 function makeMorvenSnow(powder,powderMaterial){
@@ -4765,12 +4791,14 @@ function makeMorvenSnow(powder,powderMaterial){
   };
   const mobile=matchMedia('(max-width: 700px)').matches;
   const scatterPositions=[], crystals=[], needles=[], needleColors=[];
-  const count=mobile?132:218;
+  const count=mobile?465:775, needleCount=mobile?3:4;
+  const trinkets=makeMorvenScatterTrinkets(mobile);
   const random=morvenRandom(721);
 
   const targets=[];
+  const landingCount=mobile?132:218;
   const pointsGeometry=new oe();
-  const drops=new Ue(new Float32Array(count*3),3).setUsage(zo);
+  const drops=new Ue(new Float32Array(landingCount*3),3).setUsage(zo);
   pointsGeometry.setAttribute('position',drops);
   const canvas=document.createElement('canvas');
   canvas.width=canvas.height=32;
@@ -4787,13 +4815,12 @@ function makeMorvenSnow(powder,powderMaterial){
 
   for(let i=0;i<count;i++){
     const [x,y,z]=morvenScatterPoint(i,count,mobile,.31);
-    const size=.17+random()**1.65*.63;
-    const tilt=(random()-.5)*1.2;
-    const pitch=(random()-.5)*.83;
+    const size=.12+random()**1.42*.57;
+    const [right,up]=morvenScatterAxes(random()*Math.PI*2,(random()-.5)*2.18);
     const spin=random()*Math.PI*2;
     const hue=random();
-    for(let j=0;j<(mobile?3:4);j++){
-      const [lx,ly,lz]=morvenScatterPoint(j*count+i,count*(mobile?3:4),mobile,.79);
+    for(let j=0;j<needleCount;j++){
+      const [lx,ly,lz]=morvenScatterPoint(j*count+i,count*needleCount,mobile,.79);
       const a=random()*Math.PI*2, b=(random()-.5)*Math.PI;
       const length=.10+random()*.44;
       const dx=Math.cos(a)*Math.cos(b)*length,dy=Math.sin(b)*length,dz=Math.sin(a)*Math.cos(b)*length;
@@ -4805,11 +4832,13 @@ function makeMorvenSnow(powder,powderMaterial){
         needleColors.push(value*.40,value*.64,value,value*.63,value*.82,value*1.16);
       }
     }
-    const index=3*Math.floor((i*.61803398875%1)*powder.length/3);
-    targets.push([powder[index],powder[index+1]+.09,powder[index+2]]);
+    if(i<landingCount){
+      const index=3*Math.floor((i*.61803398875%1)*powder.length/3);
+      targets.push([powder[index],powder[index+1]+.09,powder[index+2]]);
+    }
     function add(ax,ay,bx,by){
       for(const [u,v] of [[ax,ay],[bx,by]]){
-        scatterPositions.push(x+u,y+v,z+u*tilt+v*pitch);
+        scatterPositions.push(x+right[0]*u+up[0]*v,y+right[1]*u+up[1]*v,z+right[2]*u+up[2]*v);
         const tint=.61+hue*.33;
         crystals.push(tint*.65,tint*.83,tint);
       }
@@ -4837,7 +4866,7 @@ function makeMorvenSnow(powder,powderMaterial){
   const looseNeedles=new Ar(needleGeometry,needleMaterial);
   looseNeedles.visible=false;
   ye.add(flakes,looseNeedles);
-  return {accumulation,crystalMaterial,flakes,needleMaterial,looseNeedles,fallMaterial,snowfall,drops,targets,
+  return {accumulation,crystalMaterial,flakes,needleMaterial,looseNeedles,trinkets,fallMaterial,snowfall,drops,targets,
     returning:4};
 }
 
@@ -4853,12 +4882,16 @@ function updateMorvenSnow(delta,isTree){
   snow.crystalMaterial.opacity+=(crystalTarget-snow.crystalMaterial.opacity)*(1-Math.exp(-4.5*delta));
   snow.flakes.visible=snow.crystalMaterial.opacity>.008;
   snow.flakes.rotation.y+=delta*.053;
-  snow.needleMaterial.opacity=snow.crystalMaterial.opacity*.65;
+  snow.needleMaterial.opacity=snow.crystalMaterial.opacity*.68;
+  snow.trinkets.material.opacity=snow.crystalMaterial.opacity*.84;
+  snow.trinkets.visible=snow.flakes.visible;
+  snow.trinkets.rotation.y=snow.flakes.rotation.y;
   snow.looseNeedles.visible=snow.flakes.visible;
   snow.looseNeedles.rotation.y=snow.flakes.rotation.y;
-  const spread=.67+.33*(snow.crystalMaterial.opacity/.91);
-  snow.flakes.scale.set(spread,1,spread);
+  const spread=.52+.48*(snow.crystalMaterial.opacity/.91);
+  snow.flakes.scale.set(spread,spread,spread);
   snow.looseNeedles.scale.copy(snow.flakes.scale);
+  snow.trinkets.scale.copy(snow.flakes.scale);
   snowCaps.visible=isTree;
   if(!isTree){
     snow.snowfall.visible=false;
@@ -4929,11 +4962,15 @@ function L0(delta){
   if(christmasDressing)christmasDressing.visible=isTree;
   updateMorvenSnow(delta,isTree);
   if(settledGoldRibbon)updateGoldRibbon(settledGoldRibbon,_t.mode,delta);
-  if(morvenCornerLights){
-    const glow=morvenCornerLights.material;
+  if(morvenScatterGlints){
+    const glow=morvenScatterGlints.material;
     const target=_t.mode==='SCATTER'?.83+.07*Math.sin(sa.elapsedTime*1.7):0;
     glow.opacity+=(target-glow.opacity)*(1-Math.exp(-5*delta));
-    morvenCornerLights.visible=glow.opacity>.009;
+    morvenScatterGlints.visible=glow.opacity>.009;
+    if(morvenSnow){
+      morvenScatterGlints.scale.copy(morvenSnow.flakes.scale);
+      morvenScatterGlints.rotation.y=morvenSnow.flakes.rotation.y;
+    }
   }
 }
 
@@ -4956,7 +4993,7 @@ function I0(){
     ye.add(mesh);
     nn.push(ornament);
   }
-let o=new xs,l=5;for(let d=0;d<l*2;d++){let p=d*Math.PI/l+Math.PI/2,g=d%2===0?1.5:.7,x=Math.cos(p)*g,m=Math.sin(p)*g;d===0?o.moveTo(x,m):o.lineTo(x,m)}o.closePath();let c=new Fr(o,{depth:.4,bevelEnabled:!0,bevelThickness:.1,bevelSize:.1,bevelSegments:2});c.center();let h=new Te({color:0xffe6ad,emissive:0xffc26f,emissiveIntensity:1,metalness:1,roughness:0}),u=new Dt(c,h);u.position.set(0,we.particles.treeHeight/2+1.2,0),ye.add(u),ye.add(Qo);const starTopper=new ei(u,"CHARM");starTopper.posTree.copy(u.position);starTopper.posScatter.set(-5.4,12.8,4.2);starTopper.spinSpeed.set(.12,.28,.13);nn.push(starTopper)}function U0(){let i=new Br(.08,0),t=new De({color:16772795,transparent:!0,opacity:.8});for(let e=0;e<we.particles.dustCount;e++){let n=new Dt(i,t);n.scale.setScalar(.5+Math.random()),ye.add(n),nn.push(new ei(n,"DUST",!0))}}function D0(i){let t=new He(1.4,1.4,.05),e=new Te({color:we.colors.champagneGold,metalness:1,roughness:.1}),n=new Dt(t,e),s=1.2,r=1.2;if(i.image){let u=i.image.width/i.image.height;u>1?r=s/u:s=r*u}let a=new ds(s,r),o=new De({map:i,side:Je}),l=new Dt(a,o);l.position.z=.04;let c=new Be;c.add(n),c.add(l),n.scale.set(s/1.2,r/1.2,1);let h=.8;c.scale.set(h,h,h),Qo.add(c),nn.push(new ei(c,"PHOTO",!1)),T0()}function $o(i){let t=document.getElementById("msg-box");t.innerText=i,t.style.display="block",setTimeout(()=>{t.style.display="none"},3e3)}async function N0(){if(gh||Un.disabled)return;if(!navigator.mediaDevices?.getUserMedia){$o("\u6B64\u6D4F\u89C8\u5668\u672A\u5F00\u653E\u6444\u50CF\u5934\uFF0C\u53EF\u5728 Safari \u6253\u5F00\u94FE\u63A5\u4F7F\u7528\u624B\u52BF\u3002");return}Un.disabled=!0,Un.innerText="\u6B63\u5728\u5F00\u542F\u2026",Ps.innerText="\u8BF7\u5141\u8BB8\u4F7F\u7528\u6444\u50CF\u5934",yn=document.getElementById("webcam");let i,t="camera";try{i=await navigator.mediaDevices.getUserMedia({audio:!1,video:{facingMode:"user",width:{ideal:640},height:{ideal:480}}}),t="model",Ps.innerText="\u6B63\u5728\u52A0\u8F7D\u624B\u52BF\u8BC6\u522B\u2026";let{FilesetResolver:e,HandLandmarker:n}=await import("https://cdn.jsdelivr.net/gh/ray228060-sudo/morven-christmas-shared@main/vision-0.10.3.js"),s=await e.forVisionTasks("https://cdn.jsdelivr.net/gh/ray228060-sudo/morven-christmas-shared@main"),r="https://cdn.jsdelivr.net/gh/ray228060-sudo/morven-christmas-shared@main/hand_landmarker.task",a={runningMode:"VIDEO",numHands:1};try{Yi=await n.createFromOptions(s,{...a,baseOptions:{modelAssetPath:r,delegate:"GPU"}})}catch(o){console.warn("Gesture GPU initialization failed",o),Yi=await n.createFromOptions(s,{...a,baseOptions:{modelAssetPath:r,delegate:"CPU"}})}t="video",yn.muted=!0,yn.playsInline=!0,yn.srcObject=i,await yn.play(),Ko=-1,gh=!0,requestAnimationFrame(yh),document.getElementById("webcam-wrapper").style.opacity=1,Ps.innerText="\u624B\u52BF\u5DF2\u5F00\u542F\uFF0C\u8BF7\u628A\u624B\u653E\u8FDB\u753B\u9762",Un.innerText="\u624B\u52BF\u5DF2\u5F00\u542F",Un.classList.add("active")}catch(e){i?.getTracks().forEach(s=>s.stop()),yn.srcObject=null,Yi?.close(),Yi=null,console.warn("Gesture initialization failed",t,e);let n="\u6444\u50CF\u5934\u542F\u52A8\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u6216\u7528 Safari \u6253\u5F00\u3002";t==="model"?n="\u624B\u52BF\u8BC6\u522B\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002\u4ECD\u53EF\u62D6\u52A8\u5723\u8BDE\u6811\u3002":e.name==="NotAllowedError"?n="\u8BF7\u5728\u6D4F\u89C8\u5668\u4E2D\u5141\u8BB8\u6444\u50CF\u5934\u6743\u9650\uFF0C\u518D\u91CD\u8BD5\u624B\u52BF\u3002":e.name==="NotFoundError"&&(n="\u6CA1\u6709\u68C0\u6D4B\u5230\u53EF\u7528\u7684\u6444\u50CF\u5934\u3002"),Ps.innerText=n,$o(n),Un.innerText="\u91CD\u8BD5\u624B\u52BF"}finally{Un.disabled=!1}}var Ko=-1;async function yh(){if(yn.currentTime!==Ko&&(Ko=yn.currentTime,Yi)){let i=Yi.detectForVideo(yn,performance.now());O0(i)}requestAnimationFrame(yh)}function O0(i){if(i.landmarks&&i.landmarks.length>0){_t.hand.detected=!0;let t=i.landmarks[0];_t.hand.x=(t[9].x-.5)*2,_t.hand.y=(t[9].y-.5)*2;let e=t[0],n=t[9],s=Math.hypot(n.x-e.x,n.y-e.y);if(s<.02)return;let r=[t[8],t[12],t[16],t[20]],a=0;r.forEach(h=>a+=Math.hypot(h.x-e.x,h.y-e.y)),a/=4;let o=Math.hypot(t[4].x-t[8].x,t[4].y-t[8].y),l=a/s,c=o/s;if(Ps.innerText=`Gesture Detected: ${_t.mode}`,l<1.5){if(_t.mode==="SCATTER")startMorvenReturnSnow();_t.mode="TREE";_t.focusTarget=null;}else if(c<.35){if(_t.mode!=="FOCUS"){_t.mode="FOCUS";let h=nn.filter(u=>u.type==="PHOTO");h.length&&(_t.focusTarget=h[Math.floor(Math.random()*h.length)].mesh)}}else l>1.7&&(_t.mode="SCATTER",_t.focusTarget=null)}else _t.hand.detected=!1}function F0(){window.addEventListener("resize",()=>{ti.aspect=window.innerWidth/window.innerHeight,morvenFrame||(ti.position.z=we.camera.z*Math.max(1,.58/ti.aspect)),ti.updateProjectionMatrix(),vn.setSize(window.innerWidth,window.innerHeight),Ls.setSize(window.innerWidth,window.innerHeight)});let i=document.querySelector("#localPhotos"),t=!1;i.addEventListener("change",async()=>{let e=Array.from(i.files);if(i.value="",t||!e.length)return;t=!0;let n=()=>nn.filter(a=>a.type==="PHOTO").length,s=e.slice(0,Math.max(0,24-n())),r=0;try{for(let a of s){let o=URL.createObjectURL(a);try{let l=await new Vr().loadAsync(o);l.colorSpace=he,D0(l),r++}catch{}finally{URL.revokeObjectURL(o)}}$o(r?"\u5DF2\u6DFB\u52A0 "+r+" \u5F20\u7167\u7247"+(s.length<e.length?"\uFF08\u6700\u591A 24 \u5F20\uFF09":""):n()>=24?"\u6700\u591A 24 \u5F20\u7167\u7247":"\u672A\u80FD\u8BFB\u53D6\u6240\u9009\u7167\u7247")}finally{t=!1}}),Un.addEventListener("click",()=>{N0()}),window.addEventListener("keydown",e=>{let n=e.key.toLowerCase();if(n==="h"){let s=document.querySelector(".controls-wrapper");s&&s.classList.toggle("ui-hidden");let r=document.getElementById("webcam-wrapper");r&&r.classList.toggle("ui-hidden")}else if(n==="s"){let s=document.getElementById("footer-stats");s&&s.classList.toggle("ui-hidden")}})}function Mh(){requestAnimationFrame(Mh);let i=sa.getDelta();if(_t.hand.detected)if(_t.mode==="SCATTER"){let t=_t.hand.x*Math.PI*.9,e=_t.hand.y*Math.PI*.25;_t.rotation.y+=(t-_t.rotation.y)*3*i,_t.rotation.x+=(e-_t.rotation.x)*3*i}else _t.rotation.y+=.3*i;else _t.touch.active||(_t.mode==="TREE"?(_t.rotation.y+=.3*i,_t.rotation.x+=(0-_t.rotation.x)*2*i):_t.rotation.y+=.1*i);ye.rotation.y=_t.rotation.y,ye.rotation.x=_t.rotation.x,nn.forEach(t=>t.update(i,_t.mode,_t.focusTarget)),L0(i),P0(),E0(),updateSilverCharms(i);if(morvenFrame){morvenTime+=Math.min(i,.05);if(morvenFrame(morvenTime))morvenFrame=null;}Ls.render()}let morvenTime=0,morvenFrame;
+let o=new xs,l=5;for(let d=0;d<l*2;d++){let p=d*Math.PI/l+Math.PI/2,g=d%2===0?1.5:.7,x=Math.cos(p)*g,m=Math.sin(p)*g;d===0?o.moveTo(x,m):o.lineTo(x,m)}o.closePath();let c=new Fr(o,{depth:.4,bevelEnabled:!0,bevelThickness:.1,bevelSize:.1,bevelSegments:2});c.center();let h=new Te({color:0xffe6ad,emissive:0xffc26f,emissiveIntensity:1,metalness:1,roughness:0}),u=new Dt(c,h);u.position.set(0,we.particles.treeHeight/2+1.2,0),ye.add(u),ye.add(Qo);const starTopper=new ei(u,"CHARM");starTopper.posTree.copy(u.position);starTopper.posScatter.set(-3.8,9.5,2.9).multiplyScalar(compact?1:1.42);starTopper.spinSpeed.set(.12,.28,.13);nn.push(starTopper)}function U0(){let i=new Br(.08,0),t=new De({color:16772795,transparent:!0,opacity:.8});for(let e=0;e<we.particles.dustCount;e++){let n=new Dt(i,t);n.scale.setScalar(.5+Math.random()),ye.add(n),nn.push(new ei(n,"DUST",!0))}}function D0(i){let t=new He(1.4,1.4,.05),e=new Te({color:we.colors.champagneGold,metalness:1,roughness:.1}),n=new Dt(t,e),s=1.2,r=1.2;if(i.image){let u=i.image.width/i.image.height;u>1?r=s/u:s=r*u}let a=new ds(s,r),o=new De({map:i,side:Je}),l=new Dt(a,o);l.position.z=.04;let c=new Be;c.add(n),c.add(l),n.scale.set(s/1.2,r/1.2,1);let h=.8;c.scale.set(h,h,h),Qo.add(c),nn.push(new ei(c,"PHOTO",!1)),T0()}function $o(i){let t=document.getElementById("msg-box");t.innerText=i,t.style.display="block",setTimeout(()=>{t.style.display="none"},3e3)}async function N0(){if(gh||Un.disabled)return;if(!navigator.mediaDevices?.getUserMedia){$o("\u6B64\u6D4F\u89C8\u5668\u672A\u5F00\u653E\u6444\u50CF\u5934\uFF0C\u53EF\u5728 Safari \u6253\u5F00\u94FE\u63A5\u4F7F\u7528\u624B\u52BF\u3002");return}Un.disabled=!0,Un.innerText="\u6B63\u5728\u5F00\u542F\u2026",Ps.innerText="\u8BF7\u5141\u8BB8\u4F7F\u7528\u6444\u50CF\u5934",yn=document.getElementById("webcam");let i,t="camera";try{i=await navigator.mediaDevices.getUserMedia({audio:!1,video:{facingMode:"user",width:{ideal:640},height:{ideal:480}}}),t="model",Ps.innerText="\u6B63\u5728\u52A0\u8F7D\u624B\u52BF\u8BC6\u522B\u2026";let{FilesetResolver:e,HandLandmarker:n}=await import("https://cdn.jsdelivr.net/gh/ray228060-sudo/morven-christmas-shared@main/vision-0.10.3.js"),s=await e.forVisionTasks("https://cdn.jsdelivr.net/gh/ray228060-sudo/morven-christmas-shared@main"),r="https://cdn.jsdelivr.net/gh/ray228060-sudo/morven-christmas-shared@main/hand_landmarker.task",a={runningMode:"VIDEO",numHands:1};try{Yi=await n.createFromOptions(s,{...a,baseOptions:{modelAssetPath:r,delegate:"GPU"}})}catch(o){console.warn("Gesture GPU initialization failed",o),Yi=await n.createFromOptions(s,{...a,baseOptions:{modelAssetPath:r,delegate:"CPU"}})}t="video",yn.muted=!0,yn.playsInline=!0,yn.srcObject=i,await yn.play(),Ko=-1,gh=!0,requestAnimationFrame(yh),document.getElementById("webcam-wrapper").style.opacity=1,Ps.innerText="\u624B\u52BF\u5DF2\u5F00\u542F\uFF0C\u8BF7\u628A\u624B\u653E\u8FDB\u753B\u9762",Un.innerText="\u624B\u52BF\u5DF2\u5F00\u542F",Un.classList.add("active")}catch(e){i?.getTracks().forEach(s=>s.stop()),yn.srcObject=null,Yi?.close(),Yi=null,console.warn("Gesture initialization failed",t,e);let n="\u6444\u50CF\u5934\u542F\u52A8\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u6216\u7528 Safari \u6253\u5F00\u3002";t==="model"?n="\u624B\u52BF\u8BC6\u522B\u52A0\u8F7D\u5931\u8D25\uFF0C\u8BF7\u91CD\u8BD5\u3002\u4ECD\u53EF\u62D6\u52A8\u5723\u8BDE\u6811\u3002":e.name==="NotAllowedError"?n="\u8BF7\u5728\u6D4F\u89C8\u5668\u4E2D\u5141\u8BB8\u6444\u50CF\u5934\u6743\u9650\uFF0C\u518D\u91CD\u8BD5\u624B\u52BF\u3002":e.name==="NotFoundError"&&(n="\u6CA1\u6709\u68C0\u6D4B\u5230\u53EF\u7528\u7684\u6444\u50CF\u5934\u3002"),Ps.innerText=n,$o(n),Un.innerText="\u91CD\u8BD5\u624B\u52BF"}finally{Un.disabled=!1}}var Ko=-1;async function yh(){if(yn.currentTime!==Ko&&(Ko=yn.currentTime,Yi)){let i=Yi.detectForVideo(yn,performance.now());O0(i)}requestAnimationFrame(yh)}function O0(i){if(i.landmarks&&i.landmarks.length>0){_t.hand.detected=!0;let t=i.landmarks[0];_t.hand.x=(t[9].x-.5)*2,_t.hand.y=(t[9].y-.5)*2;let e=t[0],n=t[9],s=Math.hypot(n.x-e.x,n.y-e.y);if(s<.02)return;let r=[t[8],t[12],t[16],t[20]],a=0;r.forEach(h=>a+=Math.hypot(h.x-e.x,h.y-e.y)),a/=4;let o=Math.hypot(t[4].x-t[8].x,t[4].y-t[8].y),l=a/s,c=o/s;if(Ps.innerText=`Gesture Detected: ${_t.mode}`,l<1.5){if(_t.mode==="SCATTER")startMorvenReturnSnow();_t.mode="TREE";_t.focusTarget=null;}else if(c<.35){if(_t.mode!=="FOCUS"){_t.mode="FOCUS";let h=nn.filter(u=>u.type==="PHOTO");h.length&&(_t.focusTarget=h[Math.floor(Math.random()*h.length)].mesh)}}else l>1.7&&(_t.mode="SCATTER",_t.focusTarget=null)}else _t.hand.detected=!1}function F0(){window.addEventListener("resize",()=>{ti.aspect=window.innerWidth/window.innerHeight,morvenFrame||(ti.position.z=we.camera.z*Math.max(1,.58/ti.aspect)),ti.updateProjectionMatrix(),vn.setSize(window.innerWidth,window.innerHeight),Ls.setSize(window.innerWidth,window.innerHeight)});let i=document.querySelector("#localPhotos"),t=!1;i.addEventListener("change",async()=>{let e=Array.from(i.files);if(i.value="",t||!e.length)return;t=!0;let n=()=>nn.filter(a=>a.type==="PHOTO").length,s=e.slice(0,Math.max(0,24-n())),r=0;try{for(let a of s){let o=URL.createObjectURL(a);try{let l=await new Vr().loadAsync(o);l.colorSpace=he,D0(l),r++}catch{}finally{URL.revokeObjectURL(o)}}$o(r?"\u5DF2\u6DFB\u52A0 "+r+" \u5F20\u7167\u7247"+(s.length<e.length?"\uFF08\u6700\u591A 24 \u5F20\uFF09":""):n()>=24?"\u6700\u591A 24 \u5F20\u7167\u7247":"\u672A\u80FD\u8BFB\u53D6\u6240\u9009\u7167\u7247")}finally{t=!1}}),Un.addEventListener("click",()=>{N0()}),window.addEventListener("keydown",e=>{let n=e.key.toLowerCase();if(n==="h"){let s=document.querySelector(".controls-wrapper");s&&s.classList.toggle("ui-hidden");let r=document.getElementById("webcam-wrapper");r&&r.classList.toggle("ui-hidden")}else if(n==="s"){let s=document.getElementById("footer-stats");s&&s.classList.toggle("ui-hidden")}})}function Mh(){if(window.morvenUsingMobileTree)return;requestAnimationFrame(Mh);let i=sa.getDelta();if(_t.hand.detected)if(_t.mode==="SCATTER"){let t=_t.hand.x*Math.PI*.9,e=_t.hand.y*Math.PI*.25;_t.rotation.y+=(t-_t.rotation.y)*3*i,_t.rotation.x+=(e-_t.rotation.x)*3*i}else _t.rotation.y+=.3*i;else _t.touch.active||(_t.mode==="TREE"?(_t.rotation.y+=.3*i,_t.rotation.x+=(0-_t.rotation.x)*2*i):_t.rotation.y+=.1*i);ye.rotation.y=_t.rotation.y,ye.rotation.x=_t.rotation.x,nn.forEach(t=>t.update(i,_t.mode,_t.focusTarget)),L0(i),P0(),E0(),updateSilverCharms(i);if(morvenFrame&&morvenFrame(window.morvenOpeningClock()))morvenFrame=null;Ls.render()}let morvenFrame;
 // Opening sequence for the existing scene, camera, and post-processing pipeline.
 
 async function prepareAltayBackdrop(scene) {
@@ -5172,10 +5209,11 @@ function createMorvenOpening(scene, camera, tree, state, restingDistance) {
     // vertex buffers used when the tree and fireworks first become visible.
     tree.visible=true;
     ribbonVisibility(true);
-    if(morvenCornerLights)morvenCornerLights.visible=true;
+    if(morvenScatterGlints)morvenScatterGlints.visible=true;
     for(const burst of fireworks)burst.mesh.visible=true;
     const hiddenHalos=silverCharms.map(({halo})=>halo);
-    for(const halo of hiddenHalos)halo.visible=true;
+    const scatterMeshes=morvenSnow?[morvenSnow.flakes,morvenSnow.looseNeedles,morvenSnow.trinkets]:[];
+    for(const object of [...hiddenHalos,...scatterMeshes])object.visible=true;
     const cameraPosition=camera.position.clone();
     camera.position.set(0,2,finale);
     camera.lookAt(0,0,0);
@@ -5185,13 +5223,17 @@ function createMorvenOpening(scene, camera, tree, state, restingDistance) {
     } finally {
       tree.visible=false;
       ribbonVisibility(false);
-      if(morvenCornerLights)morvenCornerLights.visible=false;
+      if(morvenScatterGlints)morvenScatterGlints.visible=false;
       for(const burst of fireworks)burst.mesh.visible=false;
-      for(const halo of hiddenHalos)halo.visible=false;
+      for(const object of [...hiddenHalos,...scatterMeshes])object.visible=false;
       camera.position.copy(cameraPosition);
     }
+    trail.visible=head.visible=false;
+    Ls.render();
   }
   function draw(time) {
+    if(reduced&&time<2.9)return false;
+    trail.visible=head.visible=true;
     const t = reduced ? 8 : time;
     const ascent = smooth(t / 2.9);
     const dolly = smooth((t-.1) / 6.4);
