@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const prefix = 'morven-offline-' + scope.pathname + ':';
-const cacheName = prefix + 'v1';
+const cacheName = prefix + 'v2';
 const cdn = 'https://cdn.jsdelivr.net/gh/ray228060-sudo/morven-christmas-shared@main/';
 const storyFiles = [
   'index.html', 'tree-scene-gesture.js', 'tree-fallback.js', 'offline-setup.js',
